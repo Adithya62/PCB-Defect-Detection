@@ -416,6 +416,269 @@
           </ul>
         </div>
       </div>
+      <div class="week-log week-completed" data-status="completed">
+        <div class="week-header">
+          <h3>Week 6: Hardware Rig Assembly and Testing</h3>
+          <span class="status-pill done">DONE</span>
+          <span class="collapse-toggle">▼</span>
+        </div>
+        <div class="week-content">
+          <ul>
+            <li>Focused on identifying low-cost imaging hardware for PCB data collection</li>
+            <li>Tested iPhone camera, DSLR camera, Logitech C920 webcam, and Raspberry Pi Camera Module 2 under different lighting conditions</li>
+            <li>Compared image quality, cost, mounting ease, and preprocessing needs for each candidate</li>
+          </ul>
+          <table>
+            <thead>
+              <tr>
+                <th>Light Color</th>
+                <th>Best Detects</th>
+                <th>Visibility</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>White</td>
+                <td>General surface, obvious defects</td>
+                <td>Excellent</td>
+              </tr>
+              <tr>
+                <td>Red</td>
+                <td>Copper traces, shorts, spurs</td>
+                <td>Very Good</td>
+              </tr>
+              <tr>
+                <td>Green</td>
+                <td>Solder mask variations, mouse bites</td>
+                <td>Good</td>
+              </tr>
+              <tr>
+                <td>Blue</td>
+                <td>High-contrast edges, open circuits</td>
+                <td>Moderate</td>
+              </tr>
+            </tbody>
+          </table>
+          <ul>
+            <li>Selected the Raspberry Pi Camera Module 2 as the best balance of cost, image quality, and integration</li>
+            <li>Confirmed that HSV-based illumination correction produces usable images for defect detection</li>
+          </ul>
+        </div>
+      </div>
+      <div class="week-log week-completed" data-status="completed">
+        <div class="week-header">
+          <h3>Week 7: Hardware Procurement and Initial Testing</h3>
+          <span class="status-pill done">DONE</span>
+          <span class="collapse-toggle">▼</span>
+        </div>
+        <div class="week-content">
+          <ul>
+            <li>Assembled the camera testing rig with the Raspberry Pi Camera Module 2 and adjustable mount</li>
+            <li>Tested the multi-color illumination system with White, Red, Green, and Blue LEDs</li>
+            <li>Validated the preprocessing pipeline across different wavelengths using HSV correction, bilateral filtering, CLAHE, adaptive thresholding, and morphological refinement</li>
+          </ul>
+          <table>
+            <thead>
+              <tr>
+                <th>Hardware</th>
+                <th>Cost</th>
+                <th>Resolution</th>
+                <th>Advantages</th>
+                <th>Disadvantages</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>iPhone Camera</td>
+                <td>High</td>
+                <td>12MP</td>
+                <td>Excellent image quality</td>
+                <td>Expensive, difficult to mount</td>
+              </tr>
+              <tr>
+                <td>DSLR Camera</td>
+                <td>Very High</td>
+                <td>24MP</td>
+                <td>Best quality, manual controls</td>
+                <td>Overkill for production, costly</td>
+              </tr>
+              <tr>
+                <td>Webcam (Logitech C920)</td>
+                <td>Low</td>
+                <td>1080p</td>
+                <td>Cheap, easy to connect</td>
+                <td>Poor low-light performance</td>
+              </tr>
+              <tr>
+                <td>Raspberry Pi Camera Module 2</td>
+                <td>Low</td>
+                <td>8MP</td>
+                <td>Direct board connection, cheap, easy to mount</td>
+                <td>Requires setup, fixed focus</td>
+              </tr>
+            </tbody>
+          </table>
+          <ul>
+            <li>HSV illumination correction effectively removed glare from solder joints and copper traces</li>
+            <li>Red light improved copper defect visibility, while green light helped highlight mouse bite irregularities</li>
+            <li>The preprocessing pipeline remained robust across all four light wavelengths</li>
+          </ul>
+        </div>
+      </div>
+      <div class="week-log week-completed" data-status="completed">
+        <div class="week-header">
+          <h3>Week 8: Two-Stage Classifier Code Integration</h3>
+          <span class="status-pill done">DONE</span>
+          <span class="collapse-toggle">▼</span>
+        </div>
+        <div class="week-content">
+          <ul>
+            <li>Integrated Stage 1 binary classification and Stage 2 defect type classification into a unified codebase</li>
+            <li>Created a full inference pipeline from preprocessing to patch prediction and defect type output</li>
+            <li>Optimized the workflow for real-time use with patch-level inference</li>
+          </ul>
+          <p><b>Two-stage architecture:</b> Input PCB image → preprocessing → sliding window patch extraction → Stage 1 binary classifier → Stage 2 defect type classifier for defective patches only.</p>
+          <table>
+            <thead>
+              <tr>
+                <th>Stage</th>
+                <th>Accuracy</th>
+                <th>Inference Time per Patch</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Stage 1</td>
+                <td>97.78%</td>
+                <td>~5ms</td>
+              </tr>
+              <tr>
+                <td>Stage 2</td>
+                <td>90.99%</td>
+                <td>~50ms</td>
+              </tr>
+              <tr>
+                <td>Total</td>
+                <td>-</td>
+                <td>~55ms per patch</td>
+              </tr>
+            </tbody>
+          </table>
+          <ul>
+            <li>Unified inference code returns defect type, location, and confidence for each detected patch</li>
+            <li>Stage 1 acts as a fast gate, while Stage 2 performs detailed defect classification</li>
+          </ul>
+        </div>
+      </div>
+      <div class="week-log week-completed" data-status="completed">
+        <div class="week-header">
+          <h3>Week 9: Patch-by-Patch PCB Analysis</h3>
+          <span class="status-pill done">DONE</span>
+          <span class="collapse-toggle">▼</span>
+        </div>
+        <div class="week-content">
+          <ul>
+            <li>Implemented a sliding window scanner for full PCB analysis patch by patch</li>
+            <li>Generated heatmaps to visualize defect likelihood across the board</li>
+            <li>Adjusted stride size to balance speed and detection coverage</li>
+          </ul>
+          <pre><code>def scan_pcb_image(image_path, stage1_model, stage2_model, patch_size=128, stride=64):
+    image = cv2.imread(image_path)
+    height, width = image.shape[:2]
+    n_y = (height - patch_size) // stride + 1
+    n_x = (width - patch_size) // stride + 1
+    detections = []
+    heatmap = np.zeros((n_y, n_x))</code></pre>
+          <table>
+            <thead>
+              <tr>
+                <th>Metric</th>
+                <th>Value</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Patches per 640×640 image</td>
+                <td>~25 (stride=128)</td>
+              </tr>
+              <tr>
+                <td>Average detection time</td>
+                <td>~1.5 seconds per image</td>
+              </tr>
+              <tr>
+                <td>Heatmap resolution</td>
+                <td>n_y × n_x grid</td>
+              </tr>
+            </tbody>
+          </table>
+          <ul>
+            <li>Sliding window scanning successfully localized defects on full boards</li>
+            <li>Overlapping patches reduced the chance of missing defects at patch boundaries</li>
+            <li>Heatmap visualization made defect clusters easier to interpret</li>
+          </ul>
+        </div>
+      </div>
+      <div class="week-log week-completed" data-status="completed">
+        <div class="week-header">
+          <h3>Week 10: Final Literature Survey and Documentation</h3>
+          <span class="status-pill done">DONE</span>
+          <span class="collapse-toggle">▼</span>
+        </div>
+        <div class="week-content">
+          <ul>
+            <li>Reviewed state-of-the-art PCB tiny defect detection methods and compared them with our approach</li>
+            <li>Summarized YOLO-based and transformer-based methods alongside the proposed VGG16 + shallow fusion pipeline</li>
+            <li>Identified current limitations and future research directions for real-world deployment</li>
+          </ul>
+          <table>
+            <thead>
+              <tr>
+                <th>Method</th>
+                <th>Architecture</th>
+                <th>Key Features</th>
+                <th>Performance</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>TDD-Net</td>
+                <td>Faster R-CNN + FPN</td>
+                <td>OHEM, k-means anchors</td>
+                <td>98.90% mAP</td>
+              </tr>
+              <tr>
+                <td>PCB-YOLO</td>
+                <td>YOLOv5 + Swin Transformer</td>
+                <td>UAM, EIoU loss</td>
+                <td>95.97% mAP</td>
+              </tr>
+              <tr>
+                <td>Transformer-YOLO</td>
+                <td>YOLOv5 + Transformer</td>
+                <td>Swin backbone, SE Block</td>
+                <td>97.04% mAP</td>
+              </tr>
+              <tr>
+                <td>SME-YOLO</td>
+                <td>YOLOv8 + MSFA</td>
+                <td>NWDLoss, EUCB</td>
+                <td>Real-time</td>
+              </tr>
+              <tr>
+                <td>Our Approach</td>
+                <td>VGG16 + Shallow Features</td>
+                <td>PCA Fusion, Two-Stage</td>
+                <td>99.41% Acc</td>
+              </tr>
+            </tbody>
+          </table>
+          <ul>
+            <li>YOLO-based architectures dominate the field because of their speed-accuracy trade-off</li>
+            <li>Attention mechanisms and feature fusion continue to improve detection performance</li>
+            <li>Class imbalance and deployment efficiency remain major challenges</li>
+          </ul>
+        </div>
+      </div>
     </div>
 
     <!-- Overall Project Metrics section removed as requested -->
@@ -457,7 +720,7 @@
           </div>
           <div class="resource-card">
             <a href="https://colab.research.google.com/drive/1fmM19qM8ye_VyPgOBvMXnvHLfSq9BE_0?usp=sharing" target="_blank">Attention Model - Google Colab Notebook</a>
-            <div><span>CBAM integration (target).</span></div>
+            <div><span>CBAM integration notebook.</span></div>
           </div>
           <div class="resource-card">
             <a href="https://colab.research.google.com/drive/137vC47RuPGhb8QZTQwbN1wNdxh186XYX?usp=sharing" target="_blank">Image Processing Experiments - Google Colab Notebook</a>
