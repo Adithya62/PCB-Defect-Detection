@@ -536,6 +536,7 @@
             <li>Integrated Stage 1 binary classification and Stage 2 defect type classification into a unified codebase</li>
             <li>Created a full inference pipeline from preprocessing to patch prediction and defect type output</li>
             <li>Optimized the workflow for real-time use with patch-level inference</li>
+            <li><a href="https://colab.research.google.com/drive/1Osy33NuMXBEJxXl_eGQap5Kl5zh0j-7c?usp=sharing" target="_blank">Google Colab: Two-Stage Classifier Code</a></li>
           </ul>
           <p><b>Two-stage architecture:</b> Input PCB image → preprocessing → sliding window patch extraction → Stage 1 binary classifier → Stage 2 defect type classifier for defective patches only.</p>
           <table>
@@ -581,6 +582,7 @@
             <li>Implemented a sliding window scanner for full PCB analysis patch by patch</li>
             <li>Generated heatmaps to visualize defect likelihood across the board</li>
             <li>Adjusted stride size to balance speed and detection coverage</li>
+            <li><a href="https://colab.research.google.com/drive/1S71BL2UKB82ICLg3MGsW2XqHZpF3T3YE?usp=sharing" target="_blank">Google Colab: Patch-by-Patch PCB Analysis Code</a></li>
           </ul>
           <pre><code>def scan_pcb_image(image_path, stage1_model, stage2_model, patch_size=128, stride=64):
     image = cv2.imread(image_path)
@@ -686,27 +688,34 @@
     <div class="section" id="findings">
       <h2>🔑 Key Findings</h2>
       <ol>
-        <li>VGG16 patch classifier achieved 98% accuracy but required pre-cropped patches</li>
-        <li>Binary classification at patch-level fundamentally limited (37% false negatives)</li>
-        <li>VGG + shallow fusion reached 99.41% accuracy but showed strong defect bias (85.6% predicted defective)</li>
-        <li>PCA-balanced fusion (32+17 features) removed bias and achieved 100% precision with zero false positives</li>
-        <li>Optimal PCA components: 32 (best balance of variance, bias reduction, and recall)</li>
-        <li>Prediction distribution checks exposed hidden bias that accuracy alone masked</li>
-        <li>Threshold 0.40 after PCA improved recall to ~97% while keeping precision ~98%</li>
-        <li>Shallow features gained meaningful influence (35%) after dimensionality reduction</li>
+        <li>The VGG16 patch classifier reached 98% accuracy, but it still depended on pre-cropped patches.</li>
+        <li>Binary patch-level classification was too restrictive for production, with 37% of defects missed.</li>
+        <li>The VGG + shallow fusion model reached 99.41% accuracy, but the raw predictions were strongly biased toward defects.</li>
+        <li>PCA-balanced fusion reduced that bias and achieved 100% precision with zero false positives.</li>
+        <li>Using 32 PCA components gave the best balance of variance retention, bias reduction, and recall.</li>
+        <li>Prediction-distribution checks exposed problems that accuracy alone did not reveal.</li>
+        <li>After PCA, a threshold of 0.40 improved recall to about 97% while keeping precision near 98%.</li>
+        <li>Shallow features became more influential after dimensionality reduction and contributed meaningfully to fusion performance.</li>
+        <li>The Raspberry Pi Camera Module 2 was the most practical imaging option because it balanced image quality, mounting ease, and integration.</li>
+        <li>Lighting choice had a strong impact on defect visibility, with white, red, green, and blue LEDs highlighting different PCB features.</li>
+        <li>Sliding-window patch scanning enabled full-board inspection and improved localization compared with isolated patch analysis.</li>
       </ol>
     </div>
 
     <div class="section" id="lessons">
       <h2>📝 Lessons Learned</h2>
       <ul>
-        <li>Always start with simple baseline before complex models</li>
-        <li>Full images provide better context than isolated patches</li>
-        <li>High accuracy can hide severe bias, so always check prediction distribution</li>
-        <li>Feature dominance matters; deep features can overwhelm shallow ones</li>
-        <li>PCA balancing is effective for reducing bias while preserving performance</li>
-        <li>Zero false positives can be achieved by balancing feature influence</li>
-        <li>Document everything weekly - saves time during final reporting</li>
+        <li>Start with a simple baseline before moving to more complex models.</li>
+        <li>Full images provide better context than isolated patches.</li>
+        <li>High accuracy can hide severe bias, so prediction distributions must also be checked.</li>
+        <li>Feature dominance matters; deep features can easily overwhelm shallow ones.</li>
+        <li>PCA balancing is effective for reducing bias while preserving performance.</li>
+        <li>Zero false positives can be achieved when feature influence is properly balanced.</li>
+        <li>Weekly documentation saves time and reduces confusion during final reporting.</li>
+        <li>Hardware selection is part of the model design process, not just a deployment detail.</li>
+        <li>Controlled illumination can have a bigger impact than a small model change when defects are subtle.</li>
+        <li>Real-time systems benefit from a fast screening stage before heavier classification.</li>
+        <li>Visualization tools like heatmaps make defect analysis easier to explain and debug.</li>
       </ul>
     </div>
 
@@ -723,8 +732,28 @@
             <div><span>CBAM integration notebook.</span></div>
           </div>
           <div class="resource-card">
+            <a href="https://colab.research.google.com/drive/1Osy33NuMXBEJxXl_eGQap5Kl5zh0j-7c?usp=sharing" target="_blank">Two-Stage Classifier - Google Colab Notebook</a>
+            <div><span>Stage 1 and Stage 2 classifier code.</span></div>
+          </div>
+          <div class="resource-card">
             <a href="https://colab.research.google.com/drive/137vC47RuPGhb8QZTQwbN1wNdxh186XYX?usp=sharing" target="_blank">Image Processing Experiments - Google Colab Notebook</a>
             <div><span>Preprocessing and augmentation tests.</span></div>
+          </div>
+          <div class="resource-card">
+            <a href="Hardware%2B%20images%20.pdf" target="_blank">Hardware Images PDF</a>
+            <div><span>Hardware setup and captured reference images.</span></div>
+          </div>
+          <div class="resource-card">
+            <a href="CNN%20algorithms%20for%20PCB%20defect%20detection.pdf" target="_blank">CNN Algorithms for PCB Defect Detection</a>
+            <div><span>Literature review paper on CNN-based PCB inspection.</span></div>
+          </div>
+          <div class="resource-card">
+            <a href="TDDnet.pdf" target="_blank">TDD-Net Paper</a>
+            <div><span>Key reference for PCB defect detection architecture.</span></div>
+          </div>
+          <div class="resource-card">
+            <a href="PCB_Defect_Detection_Method_Based_on_Transformer-YOLO.pdf" target="_blank">Transformer-YOLO Paper</a>
+            <div><span>Transformer-based PCB defect detection study.</span></div>
           </div>
           <div class="resource-card">
             <a href="VGG16.pdf" target="_blank">VGG16 Classifier Report (PDF)</a>
