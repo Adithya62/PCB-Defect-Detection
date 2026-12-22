@@ -4,21 +4,29 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>J.J.M.Y.A.B. Jayasundara | PCB Defect Detection</title>
+  <title>PCB Defect Detection · EE405 | J.J.M.Y.A.B. Jayasundara</title>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="app/globals.css">
   <style>
     details.week summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:80px 1fr 35px;gap:15px;align-items:center;padding:20px}details.week summary::-webkit-details-marker{display:none}details.week summary:after{content:'+';font-size:2rem}details.week[open] summary:after{content:'−'}.week-title small{display:block}.week-body{display:block}.week-columns{display:grid}.tags{display:flex}.hero h1 em{display:inline}@media(max-width:720px){details.week summary{grid-template-columns:56px 1fr 28px;padding:16px}}
+    .topbar nav a.phase-next {display:inline-block;background:#095ee4;color:white;border-radius:20px;padding:9px 16px;white-space:nowrap}
+    .topbar nav a.phase-next:hover {background:#004dbe}
+    @media(max-width:780px){
+      header.topbar {display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px}
+      .topbar nav {display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:5px}
+      .topbar nav a,.topbar nav a.phase-next {font-size:12px;padding:7px}
+      main section[id] {scroll-margin-top:130px}
+    }
   </style>
 </head>
 <body>
-  <header class="topbar"><a class="brand" href="#top"><span>YJ</span> Engineering Portfolio</a><nav><a href="#case-study">Case study</a><a href="#logbook">Logbook</a><a href="#evidence">Evidence</a></nav></header>
+  <header class="topbar"><a class="brand" href="#top"><span>YJ</span> EE405 Portfolio</a><nav><a href="#case-study">Case study</a><a href="#logbook">Logbook</a><a href="#evidence">Evidence</a><a class="phase-next" href="ee406.html">EE406 →</a></nav></header>
   <main id="top">
     <section class="hero section-pad">
       <div class="profile-wrap"><span aria-hidden="true">YJ</span><img class="profile-photo" src="public/profile.jpeg" alt="J.J.M.Y.A.B. Jayasundara" onerror="this.style.display='none'"></div>
       <div class="hero-copy">
         <div class="chip-row"><span class="chip accent">Group 05</span><span class="chip green">PCB Anomaly Detection</span><span class="chip ink">Semantic-Aware Deep-Vision Fusion</span></div>
-        <div class="eyebrow">Final-year project · E/21/197</div>
+        <div class="eyebrow">Final-year project · EE405 · E/21/197</div>
         <h1>PCB Defect Detection Portfolio</h1>
         <p class="project-topic"><strong>Semantic-Aware Deep-Vision Fusion:</strong> Task-Oriented Feature Extraction for PCB Anomaly Detection</p>
         <p class="lede">I am <strong>J.J.M.Y.A.B. Jayasundara</strong>, an Electrical and Electronic Engineering undergraduate at the University of Peradeniya. This portfolio documents my work on the project—from dataset engineering and model experiments to controlled imaging hardware and full-board inference.</p>
@@ -82,6 +90,7 @@
       <a href="public/resources/transformer-yolo-paper.pdf" target="_blank"><span>12</span><b>Transformer-YOLO Paper</b><i>Open PDF ↗</i></a>
       <a href="public/resources/stage1-vgg16-fpn-model.pdf" target="_blank"><span>13</span><b>Week 11: VGG16-BN + FPN Stage 1 Model</b><i>Open PDF ↗</i></a>
     </div></section>
+    <div style="text-align:center;padding:24px 0 36px"><a class="button primary" href="ee406.html">Continue to EE406 →</a></div>
   </main>
   <footer><div><strong>J.J.M.Y.A.B. Jayasundara</strong><span>Electrical & Electronic Engineering · University of Peradeniya</span></div><a href="#top">Back to top ↑</a></footer>
   <script>
